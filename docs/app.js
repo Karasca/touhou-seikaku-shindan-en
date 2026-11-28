@@ -452,34 +452,34 @@ ${text.detail}`)}`;
     const picks = CHARS.slice().sort(() => Math.random() - 0.5).slice(0, 18);
     app.innerHTML = `
       <section class="hero">
-        <h1>あなたは幻想郷の<br>誰に似てる？</h1>
-        <p class="lede">${L.QUESTIONS.length}の質問に答えると、あなたの性格を16タイプ×4つのサブ軸に絞り込んで診断。<strong>${CHARS.length}人</strong>の東方キャラクターの中から一番近いのは誰かを導き出します。</p>
-        <p class="note update">11/28 更新(v1.1.3): 判定を調整しました。「ややそう思う」中心の回答でも同じタイプの中で一部のキャラに偏りにくくし、一致度がいちばん高いキャラが出るようにしています。前に出た結果と変わることがあります。</p>
+        <h1>Who in Gensokyo resembles you?</h1>
+        <p class="lede">${L.QUESTIONS.length} questions to answer, and you'll get a personality assessment based on your responses. Discover which Gensokyo character matches your personality best!</p>
+        <p class="note update">11/28 Update (v1.1.3): Adjusted the assessment to reduce bias towards certain characters. The results may differ from previous assessments.</p>
         <div class="cta">
-          <button type="button" class="btn primary" data-act="start">${inProgress ? '最初からはじめる' : '診断をはじめる'}</button>
-          ${inProgress ? '<button type="button" class="btn" data-act="resume">続きから</button>' : ''}
-          ${hasResult ? '<a class="btn" href="#/result">前回の結果を見る</a>' : ''}
-          <a class="btn ghost" href="#/zukan">キャラ図鑑を見る</a>
+          <button type="button" class="btn primary" data-act="start">${inProgress ? 'Start from the beginning' : 'Start the assessment'}</button>
+          ${inProgress ? '<button type="button" class="btn" data-act="resume">Continue</button>' : ''}
+          ${hasResult ? '<a class="btn" href="#/result">View Previous Results</a>' : ''}
+          <a class="btn ghost" href="#/zukan">View the Character Encyclopedia</a>
         </div>
-        <p class="hint">所要時間は5分ほど。深く考えず、直感で答えるのがおすすめです。</p>
+        <p class="hint">The assessment takes about 5 minutes. Try to answer intuitively without overthinking.</p>
         <div class="dopa">
           <div class="dopa-text">
-            <b>ドパガキモード</b>
-            <span>${L.QUESTIONS.length}問は多い!? それならたったの${L.QUICK_COUNT}問で無理やり決めちゃうぞ! 足りない分はサイコロで決めます。<strong>結果は絶対間違ってるぞ！！</strong></span>
+            <b>Ipad Kid Mode</b>
+            <span>Is ${L.QUESTIONS.length} too many questions!? Well then, I'll just force a decision with only ${L.QUICK_COUNT} questions! I'll use a die to decide the rest. <strong> The results are definitely wrong!!</strong></span>
           </div>
           <div class="cta">
-            <button type="button" class="btn dopa-btn" data-act="start-quick">${L.QUICK_COUNT}問で決める</button>
-            ${hasQuick ? '<a class="btn ghost" href="#/result-quick">前回のドパガキ結果</a>' : ''}
+            <button type="button" class="btn dopa-btn" data-act="start-quick">Decide with ${L.QUICK_COUNT} Questions</button>
+            ${hasQuick ? '<a class="btn ghost" href="#/result-quick">View Previous Results</a>' : ''}
           </div>
         </div>
       </section>
       <div class="wall">${picks.map(c => `<button type="button" class="wall-item" data-char="${c.id}" aria-label="${esc(c.name)}">${portrait(c)}</button>`).join('')}</div>
       <section class="how">
-        <h2>診断のしくみ</h2>
+        <h2>How the Assessment Works</h2>
         <ol class="steps">
-          <li><b>基本の4軸</b>外向/内向・直観/感覚・思考/感情・計画/気まま の向きで、16タイプのどれかに決まります。</li>
-          <li><b>サブの4軸</b>泰然/繊細・策士/素直・好戦/温和・老成/無邪気 で、同じタイプの中をさらに細かく見ます。</li>
-          <li><b>いちばん近い一人</b>そのタイプに属するキャラのうち、8軸の位置があなたに最も近い一人が結果になります。</li>
+          <li><b>The Basic 4 Axes</b> Extroverted/Introverted, Intuition/Sensation, Thinking/Feeling, and Planning/Spontaneity determine which of the 16 types you belong to.</li>
+          <li><b>The Sub 4 Axes</b> Composed/Sensitive, Scheming/Upfront, Belligerent/Agreeable, and Mature/Innocent further refine your type within each category.</li>
+          <li><b>The Closest Match</b> Among the characters belonging to your type, the one whose position on the 8 axes is closest to yours will be your result.</li>
         </ol>
       </section>`;
   }
@@ -506,7 +506,7 @@ ${text.detail}`)}`;
     const quick = mode === 'quick';
     app.innerHTML = `
       <section class="quiz">
-        ${quick ? `<p class="dopa-banner"><b>ドパガキモード</b>ランダムな${L.QUICK_COUNT}問で無理やり決めます。絶対間違ってるぞ！！</p>` : ''}
+        ${quick ? `<p class="dopa-banner"><b>Ipad Kid Mode</b>ランダムな${L.QUICK_COUNT}問で無理やり決めます。絶対間違ってるぞ！！</p>` : ''}
         <div class="progress">
           <span class="progress-num">Q <b>${qIndex + 1}</b> / ${total}</span>
           <span class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="回答済み"><span style="width:${(done / total * 100).toFixed(1)}%"></span></span>
@@ -519,9 +519,9 @@ ${text.detail}`)}`;
             </button>`).join('')}
         </div>
         <div class="quiz-nav">
-          <button type="button" class="btn ghost" data-act="prev" ${qIndex === 0 ? 'disabled' : ''}>← 前の質問</button>
-          ${typeof answers[qIndex] === 'number' && qIndex < total - 1 ? '<button type="button" class="btn ghost" data-act="next">次へ →</button>' : ''}
-          ${isComplete(answers) ? `<a class="btn primary" href="${M().result}">結果を見る</a>` : ''}
+          <button type="button" class="btn ghost" data-act="prev" ${qIndex === 0 ? 'disabled' : ''}>← Previous Question</button>
+          ${typeof answers[qIndex] === 'number' && qIndex < total - 1 ? '<button type="button" class="btn ghost" data-act="next">Next →</button>' : ''}
+          ${isComplete(answers) ? `<a class="btn primary" href="${M().result}">See Result</a>` : ''}
         </div>
       </section>`;
   }
